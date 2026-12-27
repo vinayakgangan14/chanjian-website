@@ -2,28 +2,28 @@
 
 ## Product intent & audience
 
-- Project is a static website (single HTML page with pages and image assets) originally lacking any build tooling.
-- User deploys via a pipeline expecting a standard npm/Vite build setup.
-- User owns the domain `chanjianinterbuild.com` (purchased via Google; may be managed in Google Cloud / Squarespace) and intends to publish the site to it.
+- Static website (HTML pages + image assets) for a company, to be published on the user's domain `chanjianinterbuild.com`.
+- Built with a minimal Vite setup around the original static files; production build verified.
 
 ## Brand personality & voice
 
-- Not yet inferred beyond the existing static page content.
+- Aiming for a premium, architectural feel (elegant serif display type paired with a modern sans-serif body).
 
 ## Visual design & UX direction
 
-- Static HTML site; no framework or styling system established yet.
-- `.gitignore` expects Vite conventions (dist, node_modules).
+- Styling done directly in the static pages (no framework or design system).
+- Motion language: subtle 3D hero tilt on mouse move, staggered entrance animations, scroll-triggered fade/slide-up reveals, staggered card entrances.
+- Hover polish: animated link underlines, button lift with soft shadow, image zoom, gold glow on focused form fields.
+- Accessibility/performance: animations respect `prefers-reduced-motion` and are disabled on small screens.
+- Social sharing: page includes its own Open Graph/Twitter preview tags and favicon; Bolt-injected preview tags were removed as they overrode the site's card.
 
 ## Decisions, constraints & rationale
 
-- Fixed deployment failure (missing package.json) by scaffolding a minimal Vite project around the existing static pages/images; verified production build succeeds.
-- Rationale: lock file was empty and gitignore signaled Vite, so Vite was the intended setup.
-- Domain connection flow provided: publish in Bolt first (custom domains require a paid Bolt plan), then connect `chanjianinterbuild.com` via **All project settings → Domains & Hosting**, and set DNS at the registrar: CNAME for `www` → `site-dns.bolt.host`, plus ALIAS/ANAME/A-record fallback for root. SSL is issued automatically after connection; DNS propagation up to ~24h.
+- Added social metadata + favicon because missing cards caused shared links to show Bolt's default preview.
+- Preview image URL points at the final domain, so the card fully renders only after the site is live on `chanjianinterbuild.com`.
+- Domain flow (from earlier): publish in Bolt (custom domains need a paid Bolt plan), connect via All project settings → Domains & Hosting, set CNAME for `www` → `site-dns.bolt.host` (ALIAS/A-record fallback for root); SSL auto-issued, DNS up to ~24h.
 
 ## Open questions & assumptions
 
-- Assumption: Vite is the correct build tool for this project.
-- Unknown: whether the user has a paid Bolt plan (required for custom domains).
-- Unknown: whether more app features (framework, routing, interactivity) are planned beyond static pages; brand/visual direction still undefined.
-- Unknown: whether domain DNS records have been added and verified yet.
+- Unknown: whether DNS records for the domain have been added/verified, and whether the user has a paid Bolt plan.
+- Unknown: broader brand direction still evolving; more interactivity/features may be requested.
