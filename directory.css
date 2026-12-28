@@ -1,0 +1,13 @@
+.directory{background:#f5f6f7;padding-block:clamp(42px,6vw,96px)}
+.catalogue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 4vw;margin-top:32px}
+.catalogue a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ccd4db;padding:21px 0;font-weight:600}
+.catalogue a:hover,.guide a:hover{color:#935c26}
+.arrow{display:inline-block;flex:none;width:.65em;height:.65em;border:solid currentColor;border-width:2px 2px 0 0;position:relative;margin-right:2px}
+.arrow:before{content:"";position:absolute;right:0;top:0;width:135%;height:2px;background:currentColor;transform-origin:right center;transform:rotate(-45deg)}
+.catalogue .arrow{color:#98622d}
+.detail h1{max-width:17ch}
+.guide p{margin-bottom:20px}
+.guide a{text-decoration:underline;text-underline-offset:4px}
+#quote a{overflow-wrap:anywhere}
+.split>*{min-width:0}
+.hero.detail{background-color:#02122544;background-blend-mode:normal,multiply}
